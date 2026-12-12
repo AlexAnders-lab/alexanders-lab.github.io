@@ -11,7 +11,7 @@
 window.APPS = [
   {
     id: 'kolo',
-    path: '/kolo/',
+    path: '/Kolo/',
     install: 'install.html',
     icon: 'icons/icon-192.png',
     name: 'Kolo',
