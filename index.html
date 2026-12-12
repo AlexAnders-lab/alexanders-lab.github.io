@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2e6df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241a22" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Приложения AlexAnders Lab: Kolo и LiftUp BellyDown. Выберите и установите на iPhone или Android.">
+<meta property="og:title" content="AlexAnders Lab · приложения">
+<meta property="og:description" content="Kolo и LiftUp BellyDown. Бесплатно, без регистрации. Установка на iPhone и Android.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>AlexAnders Lab · приложения</title>
+<script>(function(){var p="auto";try{p=localStorage.getItem("lab-theme")||"auto"}catch(e){}var d=p==="dark"||(p==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")})();</script>
+<style>
+/* Soft clay style, same palette as Kolo. No external requests. */
+:root{color-scheme:light;--bg:#f2e6df;--ink:#3b2a35;--muted:#6b5560;--card-hi:#fbf4f0;--card-lo:#efe1d9;--lo:#d6c3b9;--hi:#fffaf7;--pri1:#946483;--pri2:#6d4360;--pri-ink:#fff;--hero:#e9b8a3;--accent:#7a4e6b;--line:#e2cfc6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#241a22;--ink:#f3e6ec;--muted:#c9b3be;--card-hi:#382a39;--card-lo:#2a1e2b;--lo:#140d13;--hi:#3a2b38;--pri1:#f0c2ae;--pri2:#df9e85;--pri-ink:#2a1520;--hero:#4a2f45;--accent:#e9b8a3;--line:#3d2e3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito',ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,-apple-system,'Noto Sans Hebrew','Noto Sans Arabic',Arial,sans-serif;transition:background .25s,color .25s}
+main{max-width:600px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--accent)}
+.brand img{width:40px;height:40px;border-radius:13px;box-shadow:4px 4px 10px var(--lo),-3px -3px 8px var(--hi)}
+.clay{border:0;border-radius:14px;background:linear-gradient(145deg,var(--card-hi),var(--card-lo));color:var(--ink);font:inherit;font-weight:800;box-shadow:3px 3px 7px var(--lo),-3px -3px 7px var(--hi);cursor:pointer}
+.globe{min-width:48px;min-height:44px;font-size:1.25rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.globe small{font-size:.75rem}
+.menu{position:absolute;top:52px;inset-inline-end:0;z-index:5;width:220px;padding:10px;border-radius:20px;background:var(--bg);box-shadow:8px 8px 20px var(--lo),-6px -6px 16px var(--hi)}
+.menu[hidden]{display:none}
+.menu p{margin:6px 6px 4px;font-size:.75rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.menu button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:42px;margin:6px 0;padding:0 12px;font-size:.95rem}
+.menu button[aria-pressed=true]{background:linear-gradient(145deg,var(--pri1),var(--pri2));color:var(--pri-ink)}
+.menu .row{display:flex;gap:6px}.menu .row button{justify-content:center;font-size:.8rem;padding:0 6px}
+.hero{margin:18px 0 8px;padding:22px;border-radius:28px;background:linear-gradient(150deg,var(--hero),var(--card-lo));box-shadow:8px 8px 20px var(--lo),-6px -6px 16px var(--hi)}
+h1{font-size:1.55rem;line-height:1.25;margin:0 0 8px;font-weight:800}
+h2{font-size:1.15rem;margin:0 0 10px;font-weight:800}
+.lead{color:var(--muted);margin:0}
+.card{background:linear-gradient(145deg,var(--card-hi),var(--card-lo));border-radius:24px;padding:18px;margin:16px 0;box-shadow:7px 7px 16px var(--lo),-6px -6px 14px var(--hi)}
+.app{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+.app img{width:64px;height:64px;border-radius:18px;box-shadow:4px 4px 10px var(--lo),-3px -3px 8px var(--hi);background:var(--card-lo)}
+.app h2{margin:2px 0 4px}
+.app p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:16px;text-decoration:none;font-weight:800;font-size:.95rem}
+.btn.pri{background:linear-gradient(145deg,var(--pri1),var(--pri2));color:var(--pri-ink);box-shadow:5px 5px 12px var(--lo),-4px -4px 10px var(--hi)}
+.btn.sec{background:linear-gradient(145deg,var(--card-hi),var(--card-lo));color:var(--ink);box-shadow:5px 5px 12px var(--lo),-4px -4px 10px var(--hi)}
+.btn:active,.clay:active{box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
+a:focus-visible,button:focus-visible{outline:3px solid #ee6a52;outline-offset:3px}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tabs button{flex:1;min-height:44px}
+.tabs button[aria-selected=true]{background:linear-gradient(145deg,var(--pri1),var(--pri2));color:var(--pri-ink)}
+ol{margin:0;padding-inline-start:22px}
+ol li{margin:8px 0}
+kbd{display:inline-block;padding:0 6px;border-radius:7px;background:var(--card-lo);box-shadow:inset 1px 1px 3px var(--lo);font:inherit;font-weight:800}
+.note{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.share{width:100%;min-height:50px;font-size:1rem}
+footer{margin:26px 4px 0;color:var(--muted);font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:12px 20px;border-radius:16px;background:linear-gradient(145deg,var(--pri1),var(--pri2));color:var(--pri-ink);font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="40" height="40"><span>AlexAnders Lab</span></div>
+    <button type="button" class="clay globe" id="globe" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">🌐</span><small id="cur">RU</small></button>
+    <div class="menu" id="menu" hidden>
+      <p id="m-lang">Язык</p>
+      <button type="button" class="clay" data-lang="ru" lang="ru">Русский <b>RU</b></button>
+      <button type="button" class="clay" data-lang="uk" lang="uk">Українська <b>UK</b></button>
+      <button type="button" class="clay" data-lang="en" lang="en">English <b>EN</b></button>
+      <button type="button" class="clay" data-lang="he" lang="he" dir="rtl">עברית <b>HE</b></button>
+      <button type="button" class="clay" data-lang="ar" lang="ar" dir="rtl">العربية <b>AR</b></button>
+      <p id="m-theme">Тема</p>
+      <div class="row">
+        <button type="button" class="clay" data-theme-set="auto" id="t-auto">Авто</button>
+        <button type="button" class="clay" data-theme-set="light" id="t-light">☀</button>
+        <button type="button" class="clay" data-theme-set="dark" id="t-dark">☾</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1 id="h1"></h1>
+    <p class="lead" id="lead"></p>
+  </section>
+
+  <div id="apps"></div>
+
+  <section class="card" aria-labelledby="how">
+    <h2 id="how"></h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="clay" role="tab" id="tab-ios" aria-controls="steps" data-os="ios">iPhone</button>
+      <button type="button" class="clay" role="tab" id="tab-android" aria-controls="steps" data-os="android">Android</button>
+    </div>
+    <ol id="steps" role="tabpanel"></ol>
+    <p class="note" id="note"></p>
+  </section>
+
+  <button type="button" class="clay share" id="share"></button>
+
+  <footer id="foot"></footer>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="apps.js"></script>
+<script>
+(function () {
+  var DIR = { ru: 'ltr', uk: 'ltr', en: 'ltr', he: 'rtl', ar: 'rtl' };
+  var TX = {
+    ru: {
+      h1: 'Приложения для телефона', lead: 'Выберите приложение и установите его на экран телефона. Бесплатно, без регистрации.',
+      install: 'Установить', open: 'Открыть', how: 'Как установить',
+      ios: ['Откройте эту страницу в <b>Safari</b>.', 'Нажмите «Открыть» у нужного приложения.', 'Внизу нажмите «Поделиться» <kbd>□↑</kbd>.', 'Выберите «На экран „Домой“» и нажмите «Добавить».'],
+      android: ['Откройте эту страницу в <b>Chrome</b>.', 'Нажмите «Открыть» у нужного приложения.', 'Нажмите меню <kbd>⋮</kbd> справа вверху.', 'Выберите «Установить приложение» или «Добавить на главный экран».'],
+      note: 'Иконка появится на экране телефона. Каждое приложение устанавливается отдельно. Подробные шаги есть на странице «Установить».',
+      share: 'Поделиться этой страницей', copied: 'Ссылка скопирована',
+      foot: 'Данные приложений хранятся только в вашем телефоне.',
+      lang: 'Язык', theme: 'Тема', auto: 'Авто'
+    },
+    uk: {
+      h1: 'Застосунки для телефона', lead: 'Оберіть застосунок і встановіть його на екран телефона. Безкоштовно, без реєстрації.',
+      install: 'Встановити', open: 'Відкрити', how: 'Як встановити',
+      ios: ['Відкрийте цю сторінку в <b>Safari</b>.', 'Натисніть «Відкрити» біля потрібного застосунку.', 'Унизу натисніть «Поділитися» <kbd>□↑</kbd>.', 'Оберіть «На початковий екран» і натисніть «Додати».'],
+      android: ['Відкрийте цю сторінку в <b>Chrome</b>.', 'Натисніть «Відкрити» біля потрібного застосунку.', 'Натисніть меню <kbd>⋮</kbd> угорі праворуч.', 'Оберіть «Установити додаток» або «Додати на головний екран».'],
+      note: 'Іконка з’явиться на екрані телефона. Кожен застосунок встановлюється окремо. Докладні кроки є на сторінці «Встановити».',
+      share: 'Поділитися цією сторінкою', copied: 'Посилання скопійовано',
+      foot: 'Дані застосунків зберігаються лише у вашому телефоні.',
+      lang: 'Мова', theme: 'Тема', auto: 'Авто'
+    },
+    en: {
+      h1: 'Apps for your phone', lead: 'Pick an app and add it to your phone’s home screen. Free, no sign-up.',
+      install: 'Install', open: 'Open', how: 'How to install',
+      ios: ['Open this page in <b>Safari</b>.', 'Tap “Open” on the app you want.', 'Tap Share <kbd>□↑</kbd> at the bottom.', 'Choose “Add to Home Screen” and tap “Add”.'],
+      android: ['Open this page in <b>Chrome</b>.', 'Tap “Open” on the app you want.', 'Tap the menu <kbd>⋮</kbd> at the top right.', 'Choose “Install app” or “Add to Home screen”.'],
+      note: 'An icon appears on your home screen. Each app is installed separately. Detailed steps are on each app’s “Install” page.',
+      share: 'Share this page', copied: 'Link copied',
+      foot: 'App data is stored only on your phone.',
+      lang: 'Language', theme: 'Theme', auto: 'Auto'
+    },
+    he: {
+      h1: 'אפליקציות לטלפון', lead: 'בחרו אפליקציה והוסיפו אותה למסך הבית של הטלפון. בחינם, בלי הרשמה.',
+      install: 'התקנה', open: 'פתיחה', how: 'איך מתקינים',
+      ios: ['פתחו את הדף הזה ב־<b>Safari</b>.', 'הקישו „פתיחה” באפליקציה שבחרתם.', 'הקישו למטה על „שיתוף” <kbd>□↑</kbd>.', 'בחרו „הוספה למסך הבית” והקישו „הוספה”.'],
+      android: ['פתחו את הדף הזה ב־<b>Chrome</b>.', 'הקישו „פתיחה” באפליקציה שבחרתם.', 'הקישו על התפריט <kbd>⋮</kbd> למעלה.', 'בחרו „התקנת אפליקציה” או „הוספה למסך הבית”.'],
+      note: 'הסמל יופיע במסך הבית. כל אפליקציה מותקנת בנפרד. הסבר מפורט נמצא בדף „התקנה” של כל אפליקציה.',
+      share: 'שיתוף הדף הזה', copied: 'הקישור הועתק',
+      foot: 'נתוני האפליקציות נשמרים רק בטלפון שלכם.',
+      lang: 'שפה', theme: 'ערכת צבעים', auto: 'אוטומטי'
+    },
+    ar: {
+      h1: 'تطبيقات للهاتف', lead: 'اختر تطبيقًا وأضفه إلى الشاشة الرئيسية لهاتفك. مجانًا ودون تسجيل.',
+      install: 'تثبيت', open: 'فتح', how: 'طريقة التثبيت',
+      ios: ['افتح هذه الصفحة في <b>Safari</b>.', 'اضغط «فتح» في التطبيق الذي تريده.', 'اضغط «مشاركة» <kbd>□↑</kbd> في الأسفل.', 'اختر «إضافة إلى الشاشة الرئيسية» ثم اضغط «إضافة».'],
+      android: ['افتح هذه الصفحة في <b>Chrome</b>.', 'اضغط «فتح» في التطبيق الذي تريده.', 'اضغط القائمة <kbd>⋮</kbd> في الأعلى.', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'],
+      note: 'ستظهر أيقونة على الشاشة الرئيسية. يُثبَّت كل تطبيق على حدة. الخطوات المفصلة في صفحة «تثبيت» لكل تطبيق.',
+      share: 'مشاركة هذه الصفحة', copied: 'تم نسخ الرابط',
+      foot: 'تُحفَظ بيانات التطبيقات في هاتفك فقط.',
+      lang: 'اللغة', theme: 'المظهر', auto: 'تلقائي'
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function guess() {
+    var q = new URLSearchParams(location.search), l = (q.get('lang') || '').toLowerCase();
+    if (DIR[l]) return l;
+    try { var s = localStorage.getItem('lab-language'); if (DIR[s]) return s; } catch (e) {}
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var x = String(list[i]).toLowerCase(), c = (x === 'iw' || x.indexOf('iw-') === 0) ? 'he' : x.slice(0, 2);
+      if (DIR[c]) return c;
+    }
+    return 'ru';
+  }
+  var ua = navigator.userAgent || '';
+  var os = /android/i.test(ua) ? 'android' : 'ios';
+  var lang = guess();
+
+  function link(app, page) {
+    var u = new URL(app.path + (page || ''), location.origin);
+    u.searchParams.set('lang', lang);
+    return u.origin === location.origin ? u.pathname + u.search : u.href;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function render() {
+    var t = TX[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = DIR[lang];
+    $('cur').textContent = lang.toUpperCase();
+    $('h1').textContent = t.h1; $('lead').textContent = t.lead;
+    $('how').textContent = t.how; $('note').textContent = t.note;
+    $('share').textContent = t.share; $('foot').textContent = t.foot;
+    $('m-lang').textContent = t.lang; $('m-theme').textContent = t.theme; $('t-auto').textContent = t.auto;
+    $('apps').innerHTML = (window.APPS || []).map(function (a) {
+      var txt = a.text[lang] || a.text.en || '';
+      return '<article class="card app"><img src="' + esc(a.iconSrc || (a.path + a.icon)) + '" alt="" width="64" height="64" loading="lazy">' +
+        '<div><h2>' + esc(a.name) + '</h2><p>' + esc(txt) + '</p><div class="btns">' +
+        (a.install ? '<a class="btn pri" href="' + esc(link(a, a.install)) + '">' + esc(t.install) + '</a>' : '') +
+        '<a class="btn ' + (a.install ? 'sec' : 'pri') + '" href="' + esc(link(a, '')) + '">' + esc(t.open) + '</a>' +
+        '</div></div></article>';
+    }).join('');
+    $('steps').innerHTML = t[os].map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    ['ios', 'android'].forEach(function (o) { $('tab-' + o).setAttribute('aria-selected', String(o === os)); });
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    var th = 'auto'; try { th = localStorage.getItem('lab-theme') || 'auto'; } catch (e) {}
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeSet === th)); });
+  }
+
+  function menu(open) {
+    $('menu').hidden = !open;
+    $('globe').setAttribute('aria-expanded', String(open));
+  }
+  $('globe').addEventListener('click', function (e) { e.stopPropagation(); menu($('menu').hidden); });
+  document.addEventListener('click', function (e) { if (!$('menu').contains(e.target)) menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.dataset.lang;
+      try { localStorage.setItem('lab-language', lang); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u.href);
+      render(); menu(false);
+    });
+  });
+  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.dataset.themeSet;
+      try { localStorage.setItem('lab-theme', p); } catch (e) {}
+      var d = p === 'dark' || (p === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+      render();
+    });
+  });
+  document.querySelectorAll('[data-os]').forEach(function (b) {
+    b.addEventListener('click', function () { os = b.dataset.os; render(); });
+  });
+
+  function toast(msg) { var el = $('toast'); el.textContent = msg; el.hidden = false; setTimeout(function () { el.hidden = true; }, 2200); }
+  $('share').addEventListener('click', function () {
+    var url = location.origin + '/';
+    if (navigator.share) { navigator.share({ title: 'AlexAnders Lab', url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { toast(TX[lang].copied); }, function () { prompt('', url); }); }
+    else { prompt('', url); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
